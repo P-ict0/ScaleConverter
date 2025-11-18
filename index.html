@@ -128,6 +128,27 @@
       font-size: 0.75rem;
       color: var(--text-soft);
     }
+    .infer-btn {
+        margin-top: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px dashed var(--border-subtle);
+        background: transparent;
+        color: var(--text-soft);
+        font-size: 0.75rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: background 0.12s ease, border-color 0.12s ease, transform 0.05s ease, box-shadow 0.12s ease;
+    }
+
+    .infer-btn:hover {
+        background: rgba(15, 23, 42, 0.8);
+        border-color: rgba(148, 163, 184, 0.8);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.5);
+    }
 
     /* Inputs & fields */
     .field-row {
@@ -245,6 +266,7 @@
       font-size: 0.75rem;
       color: var(--text-soft);
       min-height: 1.2em;
+      white-space: pre-line;
     }
 
     .status.error {
@@ -390,6 +412,9 @@
       <div class="helper-text">
         1 unit on the drawing equals <span class="highlight">N</span> units in real life.
       </div>
+      <button id="infer-scale-btn" type="button" class="infer-btn">
+        Infer scale from values
+      </button>
     </section>
 
     <!-- Drawing / floorplan -->
@@ -496,6 +521,7 @@
       const statusEl = document.getElementById("status");
       const clearBtn = document.getElementById("clear-btn");
       const swapBtn = document.getElementById("swap-btn");
+      const inferScaleBtn = document.getElementById("infer-scale-btn");
 
       // Conversion factors to meters
       const unitFactors = {
@@ -531,10 +557,16 @@
         const drawingUnit = drawingUnitSelect.value;
         const realUnit = realUnitSelect.value;
 
-        // If scale is invalid, just show a hint and stop.
+        const haveDrawing = !isNaN(drawing) && drawing > 0;
+        const haveReal = !isNaN(real) && real > 0;
+
+        // If we don't have a valid scale, just show a hint and stop.
         if (!scale || scale <= 0) {
-          if (drawing || real) {
-            setStatus("Enter a valid scale (N ≥ 1).", "error");
+          if (haveDrawing || haveReal) {
+            setStatus(
+              "Enter a valid scale (N ≥ 1) or infer it from the values.",
+              "error"
+            );
           } else {
             setStatus("");
           }
@@ -542,14 +574,14 @@
         }
 
         // Decide which side drives the calculation.
-        if (lastInput === "drawing" && !isNaN(drawing)) {
+        if (lastInput === "drawing" && haveDrawing) {
           const drawingMeters = drawing * unitFactors[drawingUnit];
           const realMeters = drawingMeters * scale;
           const realValue = realMeters / unitFactors[realUnit];
 
           realInput.value = formatNumber(realValue);
           setStatus("Updated real measurement from drawing.", "ok");
-        } else if (lastInput === "real" && !isNaN(real)) {
+        } else if (lastInput === "real" && haveReal) {
           const realMeters = real * unitFactors[realUnit];
           const drawingMeters = realMeters / scale;
           const drawingValue = drawingMeters / unitFactors[drawingUnit];
@@ -559,6 +591,50 @@
         } else {
           setStatus("");
         }
+      }
+
+      function inferScaleFromValues() {
+        const drawing = parseNumber(drawingInput.value);
+        const real = parseNumber(realInput.value);
+        const drawingUnit = drawingUnitSelect.value;
+        const realUnit = realUnitSelect.value;
+
+        const haveDrawing = !isNaN(drawing) && drawing > 0;
+        const haveReal = !isNaN(real) && real > 0;
+
+        if (!haveDrawing || !haveReal) {
+          setStatus("Enter both drawing and real values to infer a scale.", "error");
+          return;
+        }
+
+        const drawingMeters = drawing * unitFactors[drawingUnit];
+        const realMeters = real * unitFactors[realUnit];
+
+        if (!(drawingMeters > 0)) {
+          setStatus("Drawing length must be greater than 0.", "error");
+          return;
+        }
+
+        const exactScale = realMeters / drawingMeters; // N in 1:N
+        const roundedScale = Math.round(exactScale);
+
+        scaleInput.value = roundedScale.toString();
+
+        const diffRatio =
+          Math.abs(exactScale - roundedScale) / Math.max(roundedScale, 1);
+
+        if (diffRatio > 0.005) {
+          // More than ~0.5% off: warn and show exact
+          setStatus(
+            `Closest scale is 1:${roundedScale}\n(exact ≈ 1:${formatNumber(exactScale)}).`,
+            "ok"
+          );
+        } else {
+          setStatus(`Inferred scale: 1:${roundedScale}.`, "ok");
+        }
+
+        // Clear lastInput so the next edit clearly establishes direction
+        lastInput = null;
       }
 
       function handleUnitChange(which) {
@@ -633,6 +709,8 @@
       realUnitSelect.addEventListener("change", function () {
         handleUnitChange("real");
       });
+
+      inferScaleBtn.addEventListener("click", inferScaleFromValues);
 
       clearBtn.addEventListener("click", clearAll);
       swapBtn.addEventListener("click", swapSides);
