@@ -1,134 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Scale Calculator</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    :root {
-      --bg: #020617;
-      --bg-alt: #020617;
-      --card-bg: #020617;
-      --border-subtle: #1e293b;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.15);
-      --text: #e5e7eb;
-      --text-soft: #9ca3af;
-      --danger: #f97373;
-      --radius-lg: 18px;
-      --radius-xl: 20px;
-      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scale Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg: #020617;
+        --bg-alt: #020617;
+        --card-bg: #020617;
+        --border-subtle: #1e293b;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.15);
+        --text: #e5e7eb;
+        --text-soft: #9ca3af;
+        --danger: #f97373;
+        --radius-lg: 18px;
+        --radius-xl: 20px;
+        --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+      }
 
-    * {
-      box-sizing: border-box;
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at top left, #0f172a 0, transparent 55%),
-        radial-gradient(circle at bottom right, #0369a1 0, transparent 60%),
-        var(--bg);
-      color: var(--text);
-    }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background:
+          radial-gradient(circle at top left, #0f172a 0, transparent 55%),
+          radial-gradient(circle at bottom right, #0369a1 0, transparent 60%),
+          var(--bg);
+        color: var(--text);
+      }
 
-    .app {
-      width: min(440px, 100%);
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.98));
-      border-radius: 24px;
-      box-shadow: var(--shadow-soft);
-      padding: 20px 20px 16px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      backdrop-filter: blur(18px);
-    }
+      .app {
+        width: min(440px, 100%);
+        background: linear-gradient(
+          135deg,
+          rgba(15, 23, 42, 0.95),
+          rgba(15, 23, 42, 0.98)
+        );
+        border-radius: 24px;
+        box-shadow: var(--shadow-soft);
+        padding: 20px 20px 16px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        backdrop-filter: blur(18px);
+      }
 
-    header {
-      margin-bottom: 18px;
-    }
+      header {
+        margin-bottom: 18px;
+      }
 
-    header h1 {
-      margin: 0 0 4px;
-      font-size: 1.3rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+      header h1 {
+        margin: 0 0 4px;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
 
-    header h1 span.logo-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 20%, #f97316, #a855f7);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
-    }
+      header h1 span.logo-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 20%, #f97316, #a855f7);
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+      }
 
-    header p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--text-soft);
-    }
+      header p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
 
-    .section {
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-subtle);
-      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
-      padding: 14px 12px 12px;
-      margin-bottom: 10px;
-    }
+      .section {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        background: radial-gradient(
+          circle at top left,
+          rgba(15, 23, 42, 0.9),
+          rgba(15, 23, 42, 0.98)
+        );
+        padding: 14px 12px 12px;
+        margin-bottom: 10px;
+      }
 
-    .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      padding: 0 2px;
-    }
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        padding: 0 2px;
+      }
 
-    .section-title h2 {
-      margin: 0;
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: #9ca3af;
-    }
+      .section-title h2 {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
 
-    .pill {
-      font-size: 0.7rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-    }
+      .pill {
+        font-size: 0.7rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: #bae6fd;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+      }
 
-    /* Scale row */
-    .scale-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+      /* Scale row */
+      .scale-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
 
-    .scale-row span {
-      font-size: 0.9rem;
-      color: var(--text-soft);
-    }
+      .scale-row span {
+        font-size: 0.9rem;
+        color: var(--text-soft);
+      }
 
-    .helper-text {
-      margin-top: 6px;
-      font-size: 0.75rem;
-      color: var(--text-soft);
-    }
-    .infer-btn {
+      .helper-text {
+        margin-top: 6px;
+        font-size: 0.75rem;
+        color: var(--text-soft);
+      }
+      .infer-btn {
         margin-top: 6px;
         padding: 4px 10px;
         border-radius: 999px;
@@ -140,204 +153,241 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        transition: background 0.12s ease, border-color 0.12s ease, transform 0.05s ease, box-shadow 0.12s ease;
-    }
+        transition:
+          background 0.12s ease,
+          border-color 0.12s ease,
+          transform 0.05s ease,
+          box-shadow 0.12s ease;
+      }
 
-    .infer-btn:hover {
+      .infer-btn:hover {
         background: rgba(15, 23, 42, 0.8);
         border-color: rgba(148, 163, 184, 0.8);
         transform: translateY(-1px);
         box-shadow: 0 4px 10px rgba(15, 23, 42, 0.5);
-    }
+      }
 
-    /* Inputs & fields */
-    .field-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+      /* Inputs & fields */
+      .field-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
 
-    input[type="number"],
-    select {
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: radial-gradient(circle at top left, #020617, #020617);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, transform 0.05s ease;
-    }
+      input[type="number"],
+      select {
+        font-family: inherit;
+        font-size: 0.95rem;
+        padding: 7px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border-subtle);
+        background: radial-gradient(circle at top left, #020617, #020617);
+        color: var(--text);
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.15s ease,
+          transform 0.05s ease;
+      }
 
-    input[type="number"] {
-      flex: 1;
-      appearance: textfield;
-    }
+      input[type="number"] {
+        flex: 1;
+        appearance: textfield;
+      }
 
-    input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+      input[type="number"]::-webkit-outer-spin-button,
+      input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
 
-    select {
-      width: 90px;
-      text-align: left;
-    }
+      select {
+        width: 90px;
+        text-align: left;
+      }
 
-    input[type="number"]:focus,
-    select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
-      background: radial-gradient(circle at top left, #020617, #020617);
-      transform: translateY(-1px);
-    }
+      input[type="number"]:focus,
+      select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+        background: radial-gradient(circle at top left, #020617, #020617);
+        transform: translateY(-1px);
+      }
 
-    input[type="number"]::placeholder {
-      color: rgba(148, 163, 184, 0.8);
-    }
+      input[type="number"]::placeholder {
+        color: rgba(148, 163, 184, 0.8);
+      }
 
-    .section-label {
-      font-size: 0.8rem;
-      color: var(--text-soft);
-      margin-bottom: 4px;
-      padding: 0 2px;
-    }
+      .section-label {
+        font-size: 0.8rem;
+        color: var(--text-soft);
+        margin-bottom: 4px;
+        padding: 0 2px;
+      }
 
-    /* Footer & controls */
-    .footer {
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+      /* Footer & controls */
+      .footer {
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
 
-    .buttons {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+      .buttons {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
 
-    button {
-      border: none;
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-family: inherit;
-      cursor: pointer;
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text-soft);
-      border: 1px solid var(--border-subtle);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: background 0.12s ease, border-color 0.12s ease, transform 0.05s ease, box-shadow 0.12s ease;
-    }
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        font-family: inherit;
+        cursor: pointer;
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--text-soft);
+        border: 1px solid var(--border-subtle);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition:
+          background 0.12s ease,
+          border-color 0.12s ease,
+          transform 0.05s ease,
+          box-shadow 0.12s ease;
+      }
 
-    button.primary {
-      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-      color: #f9fafb;
-      border-color: transparent;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
-    }
+      button.primary {
+        background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+        color: #f9fafb;
+        border-color: transparent;
+        box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+      }
 
-    button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.45);
-      border-color: rgba(148, 163, 184, 0.8);
-    }
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.45);
+        border-color: rgba(148, 163, 184, 0.8);
+      }
 
-    button.primary:hover {
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.45);
-      filter: brightness(1.05);
-    }
+      button.primary:hover {
+        box-shadow: 0 10px 24px rgba(56, 189, 248, 0.45);
+        filter: brightness(1.05);
+      }
 
-    button:active {
-      transform: translateY(0);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.5);
-    }
+      button:active {
+        transform: translateY(0);
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.5);
+      }
 
-    .status {
-      flex: 1;
-      text-align: right;
-      font-size: 0.75rem;
-      color: var(--text-soft);
-      min-height: 1.2em;
-      white-space: pre-line;
-    }
+      .status {
+        flex: 1;
+        text-align: right;
+        font-size: 0.75rem;
+        color: var(--text-soft);
+        min-height: 1.2em;
+        white-space: pre-line;
+      }
 
-    .status.error {
-      color: var(--danger);
-    }
+      .status.error {
+        color: var(--danger);
+      }
 
-    .status.ok {
-      color: #6ee7b7;
-    }
+      .status.ok {
+        color: #6ee7b7;
+      }
 
-    .status span.highlight {
-      color: var(--accent);
-    }
+      .status span.highlight {
+        color: var(--accent);
+      }
 
-    @media (max-width: 480px) {
+      @media (max-width: 480px) {
         .app {
-            padding: 16px 12px 12px;
-            border-radius: 18px;
+          padding: 16px 12px 12px;
+          border-radius: 18px;
         }
 
         .credits {
-            border-radius: 18px;
+          border-radius: 18px;
         }
 
         header h1 {
-            font-size: 1.1rem;
+          font-size: 1.1rem;
         }
 
         .section {
-            padding: 12px 10px 10px;
+          padding: 12px 10px 10px;
         }
-    }
+      }
 
-    /* Credits */
-    .credits {
+      /* Credits */
+      .credits {
         width: min(440px, 100%);
         padding: 10px 12px;
         border-radius: 999px;
         border: 1px solid rgba(148, 163, 184, 0.35);
-        background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+        background: radial-gradient(
+          circle at top left,
+          rgba(15, 23, 42, 0.9),
+          rgba(15, 23, 42, 0.98)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* key line */
+        gap: 10px;
+      }
+
+      .credits-left {
         display: flex;
         align-items: center;
         gap: 10px;
-    }
+      }
 
-    .credits-avatar {
+      .credits-right {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding-right: 20px;
+      }
+
+      .credits-avatar {
         width: 80px;
         height: 80px;
         border-radius: 999px;
         object-fit: cover;
         border: 1px solid var(--border-subtle);
         box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9);
-    }
+      }
 
-    .credits-text {
+      .credits-text {
         display: flex;
         flex-direction: column;
-    }
+      }
 
-    .credits-byline {
+      .credits-byline {
         font-size: 0.8rem;
         color: var(--text-soft);
         margin-bottom: 4px;
-    }
+      }
 
-    .credits-links {
+      .credits-caption {
+        font-size: 0.7rem;
+        color: var(--text-soft);
+        margin-bottom: 2px;
+      }
+
+      .credits-links {
         display: flex;
         gap: 6px;
-    }
+      }
 
-    .social-btn {
+      .social-btn {
         width: 28px;
         height: 28px;
         border-radius: 999px;
@@ -349,376 +399,393 @@
         text-decoration: none;
         color: var(--text-soft);
         background: rgba(15, 23, 42, 0.9);
-        transition: background 0.12s ease, border-color 0.12s ease,
-            transform 0.05s ease, box-shadow 0.12s ease;
-    }
+        transition:
+          background 0.12s ease,
+          border-color 0.12s ease,
+          transform 0.05s ease,
+          box-shadow 0.12s ease;
+      }
 
-    .social-btn.github {
+      .social-btn.github {
         background: #020617;
-    }
+      }
 
-    .social-btn.linkedin {
+      .social-btn.linkedin {
         background: #0a66c2;
         color: #e5f0ff;
         border-color: transparent;
-    }
+      }
 
-    .social-btn:hover {
+      .social-btn:hover {
         transform: translateY(-1px);
         box-shadow: 0 6px 16px rgba(15, 23, 42, 0.45);
         border-color: rgba(148, 163, 184, 0.8);
-    }
+      }
 
-    .social-icon {
+      .social-icon {
         width: 16px;
         height: 16px;
         display: block;
         transition: filter 0.12s ease;
-    }
-    .social-btn:hover .social-icon {
+      }
+      .social-btn:hover .social-icon {
         filter: brightness(1.2);
-    }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>
+          <span class="logo-dot"></span>
+          Scale calculator
+        </h1>
+        <p>
+          Works with drawing & real-world lengths across different scales and
+          units.
+        </p>
+      </header>
 
-  </style>
-</head>
-<body>
-  <main class="app">
-    <header>
-      <h1>
-        <span class="logo-dot"></span>
-        Scale calculator
-      </h1>
-      <p>Works with drawing & real-world lengths across different scales and units.</p>
-    </header>
+      <!-- Scale -->
+      <section class="section">
+        <div class="section-title">
+          <h2>Scale</h2>
+          <span class="pill">1 : N</span>
+        </div>
 
-    <!-- Scale -->
-    <section class="section">
-      <div class="section-title">
-        <h2>Scale</h2>
-        <span class="pill">1 : N</span>
-      </div>
-
-      <div class="scale-row">
-        <span>1 :</span>
-        <input
-          id="scale-denom"
-          type="number"
-          min="1"
-          step="1"
-          placeholder="20"
-          autocomplete="off"
-        />
-      </div>
-      <div class="helper-text">
-        1 unit on the drawing equals <span class="highlight">N</span> units in real life.
-      </div>
-      <button id="infer-scale-btn" type="button" class="infer-btn">
-        Infer scale from values
-      </button>
-    </section>
-
-    <!-- Drawing / floorplan -->
-    <section class="section">
-      <div class="section-title">
-        <h2>Drawing / floorplan</h2>
-      </div>
-      <div class="section-label">Length on paper</div>
-      <div class="field-row">
-        <input
-          id="drawing-value"
-          type="number"
-          min="0"
-          step="any"
-          placeholder="e.g. 1.5"
-          autocomplete="off"
-        />
-        <select id="drawing-unit">
-          <option value="mm">mm</option>
-          <option value="cm" selected>cm</option>
-          <option value="m">m</option>
-          <option value="km">km</option>
-        </select>
-      </div>
-    </section>
-
-    <!-- Real size -->
-    <section class="section">
-      <div class="section-title">
-        <h2>Real measurement</h2>
-      </div>
-      <div class="section-label">Actual length</div>
-      <div class="field-row">
-        <input
-          id="real-value"
-          type="number"
-          min="0"
-          step="any"
-          placeholder="e.g. 3"
-          autocomplete="off"
-        />
-        <select id="real-unit">
-          <option value="mm">mm</option>
-          <option value="cm">cm</option>
-          <option value="m" selected>m</option>
-          <option value="km">km</option>
-        </select>
-      </div>
-    </section>
-
-    <!-- Footer / actions -->
-    <div class="footer">
-      <div class="buttons">
-        <button id="clear-btn" type="button">
-          ✕ Clear
+        <div class="scale-row">
+          <span>1 :</span>
+          <input
+            id="scale-denom"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="20"
+            autocomplete="off"
+          />
+        </div>
+        <div class="helper-text">
+          1 unit on the drawing equals <span class="highlight">N</span> units in
+          real life.
+        </div>
+        <button id="infer-scale-btn" type="button" class="infer-btn">
+          Infer scale from values
         </button>
-        <button id="swap-btn" type="button" class="primary">
-          ⇄ Swap sides
-        </button>
+      </section>
+
+      <!-- Drawing / floorplan -->
+      <section class="section">
+        <div class="section-title">
+          <h2>Drawing / floorplan</h2>
+        </div>
+        <div class="section-label">Length on paper</div>
+        <div class="field-row">
+          <input
+            id="drawing-value"
+            type="number"
+            min="0"
+            step="any"
+            placeholder="e.g. 1.5"
+            autocomplete="off"
+          />
+          <select id="drawing-unit">
+            <option value="mm">mm</option>
+            <option value="cm" selected>cm</option>
+            <option value="m">m</option>
+            <option value="km">km</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Real size -->
+      <section class="section">
+        <div class="section-title">
+          <h2>Real measurement</h2>
+        </div>
+        <div class="section-label">Actual length</div>
+        <div class="field-row">
+          <input
+            id="real-value"
+            type="number"
+            min="0"
+            step="any"
+            placeholder="e.g. 3"
+            autocomplete="off"
+          />
+          <select id="real-unit">
+            <option value="mm">mm</option>
+            <option value="cm">cm</option>
+            <option value="m" selected>m</option>
+            <option value="km">km</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Footer / actions -->
+      <div class="footer">
+        <div class="buttons">
+          <button id="clear-btn" type="button">✕ Clear</button>
+          <button id="swap-btn" type="button" class="primary">
+            ⇄ Swap sides
+          </button>
+        </div>
+        <div id="status" class="status"></div>
       </div>
-      <div id="status" class="status"></div>
-    </div>
-  </main>
+    </main>
 
     <!-- Credits -->
     <div class="credits">
+      <div class="credits-left">
         <img
-        src="./icons/photo.jpg"
-        alt="Rodrigo Martín Núñez"
-        class="credits-avatar"
+          src="./icons/photo.jpg"
+          alt="Rodrigo Martín Núñez"
+          class="credits-avatar"
         />
         <div class="credits-text">
-        <span class="credits-byline">Made by Rodrigo</span>
+          <span class="credits-byline">Made by Rodrigo 😁</span>
+        </div>
+      </div>
+
+      <div class="credits-right">
+        <span class="credits-caption">Find me here</span>
         <div class="credits-links">
-            <a
+          <a
             class="social-btn github"
             href="https://github.com/P-ict0"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            >
-                <img src="./icons/github.svg" alt="GitHub" class="social-icon" />
-            </a>
-            <a
+          >
+            <img src="./icons/github.svg" alt="GitHub" class="social-icon" />
+          </a>
+          <a
             class="social-btn linkedin"
             href="https://www.linkedin.com/in/rodrigomartinnunez/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
-            >
-                <img src="./icons/linkedin.svg" alt="LinkedIn" class="social-icon" />
-            </a>
+          >
+            <img
+              src="./icons/linkedin.svg"
+              alt="LinkedIn"
+              class="social-icon"
+            />
+          </a>
         </div>
-        </div>
+      </div>
     </div>
 
-  <script>
-    (function () {
-      const scaleInput = document.getElementById("scale-denom");
-      const drawingInput = document.getElementById("drawing-value");
-      const realInput = document.getElementById("real-value");
-      const drawingUnitSelect = document.getElementById("drawing-unit");
-      const realUnitSelect = document.getElementById("real-unit");
-      const statusEl = document.getElementById("status");
-      const clearBtn = document.getElementById("clear-btn");
-      const swapBtn = document.getElementById("swap-btn");
-      const inferScaleBtn = document.getElementById("infer-scale-btn");
+    <script>
+      (function () {
+        const scaleInput = document.getElementById("scale-denom");
+        const drawingInput = document.getElementById("drawing-value");
+        const realInput = document.getElementById("real-value");
+        const drawingUnitSelect = document.getElementById("drawing-unit");
+        const realUnitSelect = document.getElementById("real-unit");
+        const statusEl = document.getElementById("status");
+        const clearBtn = document.getElementById("clear-btn");
+        const swapBtn = document.getElementById("swap-btn");
+        const inferScaleBtn = document.getElementById("infer-scale-btn");
 
-      // Conversion factors to meters
-      const unitFactors = {
-        mm: 0.001,
-        cm: 0.01,
-        m: 1,
-        km: 1000
-      };
+        // Conversion factors to meters
+        const unitFactors = {
+          mm: 0.001,
+          cm: 0.01,
+          m: 1,
+          km: 1000,
+        };
 
-      let lastInput = null; // "drawing" or "real"
+        let lastInput = null; // "drawing" or "real"
 
-      function parseNumber(value) {
-        if (typeof value !== "string") return NaN;
-        return parseFloat(value.replace(",", "."));
-      }
+        function parseNumber(value) {
+          if (typeof value !== "string") return NaN;
+          return parseFloat(value.replace(",", "."));
+        }
 
-      function formatNumber(num) {
-        if (!isFinite(num)) return "";
-        const rounded = parseFloat(num.toFixed(4)); // up to 4 decimals
-        return rounded.toString();
-      }
+        function formatNumber(num) {
+          if (!isFinite(num)) return "";
+          const rounded = parseFloat(num.toFixed(4)); // up to 4 decimals
+          return rounded.toString();
+        }
 
-      function setStatus(message, type) {
-        statusEl.textContent = message || "";
-        statusEl.classList.remove("error", "ok");
-        if (type) statusEl.classList.add(type);
-      }
+        function setStatus(message, type) {
+          statusEl.textContent = message || "";
+          statusEl.classList.remove("error", "ok");
+          if (type) statusEl.classList.add(type);
+        }
 
-      function recalculate() {
-        const scale = parseNumber(scaleInput.value);
-        const drawing = parseNumber(drawingInput.value);
-        const real = parseNumber(realInput.value);
-        const drawingUnit = drawingUnitSelect.value;
-        const realUnit = realUnitSelect.value;
+        function recalculate() {
+          const scale = parseNumber(scaleInput.value);
+          const drawing = parseNumber(drawingInput.value);
+          const real = parseNumber(realInput.value);
+          const drawingUnit = drawingUnitSelect.value;
+          const realUnit = realUnitSelect.value;
 
-        const haveDrawing = !isNaN(drawing) && drawing > 0;
-        const haveReal = !isNaN(real) && real > 0;
+          const haveDrawing = !isNaN(drawing) && drawing > 0;
+          const haveReal = !isNaN(real) && real > 0;
 
-        // If we don't have a valid scale, just show a hint and stop.
-        if (!scale || scale <= 0) {
-          if (haveDrawing || haveReal) {
-            setStatus(
-              "Enter a valid scale (N ≥ 1) or infer it from the values.",
-              "error"
-            );
+          // If we don't have a valid scale, just show a hint and stop.
+          if (!scale || scale <= 0) {
+            if (haveDrawing || haveReal) {
+              setStatus(
+                "Enter a valid scale (N ≥ 1) or infer it from the values.",
+                "error",
+              );
+            } else {
+              setStatus("");
+            }
+            return;
+          }
+
+          // Decide which side drives the calculation.
+          if (lastInput === "drawing" && haveDrawing) {
+            const drawingMeters = drawing * unitFactors[drawingUnit];
+            const realMeters = drawingMeters * scale;
+            const realValue = realMeters / unitFactors[realUnit];
+
+            realInput.value = formatNumber(realValue);
+            setStatus("Updated real measurement from drawing.", "ok");
+          } else if (lastInput === "real" && haveReal) {
+            const realMeters = real * unitFactors[realUnit];
+            const drawingMeters = realMeters / scale;
+            const drawingValue = drawingMeters / unitFactors[drawingUnit];
+
+            drawingInput.value = formatNumber(drawingValue);
+            setStatus("Updated drawing length from real measurement.", "ok");
           } else {
             setStatus("");
           }
-          return;
         }
 
-        // Decide which side drives the calculation.
-        if (lastInput === "drawing" && haveDrawing) {
+        function inferScaleFromValues() {
+          const drawing = parseNumber(drawingInput.value);
+          const real = parseNumber(realInput.value);
+          const drawingUnit = drawingUnitSelect.value;
+          const realUnit = realUnitSelect.value;
+
+          const haveDrawing = !isNaN(drawing) && drawing > 0;
+          const haveReal = !isNaN(real) && real > 0;
+
+          if (!haveDrawing || !haveReal) {
+            setStatus(
+              "Enter both drawing and real values to infer a scale.",
+              "error",
+            );
+            return;
+          }
+
           const drawingMeters = drawing * unitFactors[drawingUnit];
-          const realMeters = drawingMeters * scale;
-          const realValue = realMeters / unitFactors[realUnit];
-
-          realInput.value = formatNumber(realValue);
-          setStatus("Updated real measurement from drawing.", "ok");
-        } else if (lastInput === "real" && haveReal) {
           const realMeters = real * unitFactors[realUnit];
-          const drawingMeters = realMeters / scale;
-          const drawingValue = drawingMeters / unitFactors[drawingUnit];
 
-          drawingInput.value = formatNumber(drawingValue);
-          setStatus("Updated drawing length from real measurement.", "ok");
-        } else {
+          if (!(drawingMeters > 0)) {
+            setStatus("Drawing length must be greater than 0.", "error");
+            return;
+          }
+
+          const exactScale = realMeters / drawingMeters; // N in 1:N
+          const roundedScale = Math.round(exactScale);
+
+          scaleInput.value = roundedScale.toString();
+
+          const diffRatio =
+            Math.abs(exactScale - roundedScale) / Math.max(roundedScale, 1);
+
+          if (diffRatio > 0.005) {
+            // More than ~0.5% off: warn and show exact
+            setStatus(
+              `Closest scale is 1:${roundedScale}\n(exact ≈ 1:${formatNumber(exactScale)}).`,
+              "ok",
+            );
+          } else {
+            setStatus(`Inferred scale: 1:${roundedScale}.`, "ok");
+          }
+
+          // Clear lastInput so the next edit clearly establishes direction
+          lastInput = null;
+        }
+
+        function handleUnitChange(which) {
+          const isDrawing = which === "drawing";
+          const select = isDrawing ? drawingUnitSelect : realUnitSelect;
+          const input = isDrawing ? drawingInput : realInput;
+
+          const prevUnit = select.dataset.prevUnit || select.value;
+          const newUnit = select.value;
+          if (prevUnit === newUnit) return;
+
+          const val = parseNumber(input.value);
+          if (!isNaN(val)) {
+            // Keep the actual length the same; just change units.
+            const meters = val * unitFactors[prevUnit];
+            const newVal = meters / unitFactors[newUnit];
+            input.value = formatNumber(newVal);
+          }
+
+          select.dataset.prevUnit = newUnit;
+          lastInput = which;
+          recalculate();
+        }
+
+        function clearAll() {
+          scaleInput.value = "";
+          drawingInput.value = "";
+          realInput.value = "";
+          lastInput = null;
           setStatus("");
         }
-      }
 
-      function inferScaleFromValues() {
-        const drawing = parseNumber(drawingInput.value);
-        const real = parseNumber(realInput.value);
-        const drawingUnit = drawingUnitSelect.value;
-        const realUnit = realUnitSelect.value;
+        function swapSides() {
+          // Swap values + units between drawing and real.
+          const drawingVal = drawingInput.value;
+          const realVal = realInput.value;
+          const drawingUnit = drawingUnitSelect.value;
+          const realUnit = realUnitSelect.value;
 
-        const haveDrawing = !isNaN(drawing) && drawing > 0;
-        const haveReal = !isNaN(real) && real > 0;
+          drawingInput.value = realVal;
+          realInput.value = drawingVal;
 
-        if (!haveDrawing || !haveReal) {
-          setStatus("Enter both drawing and real values to infer a scale.", "error");
-          return;
+          drawingUnitSelect.value = realUnit;
+          realUnitSelect.value = drawingUnit;
+
+          drawingUnitSelect.dataset.prevUnit = drawingUnitSelect.value;
+          realUnitSelect.dataset.prevUnit = realUnitSelect.value;
+
+          lastInput = "drawing";
+          recalculate();
         }
 
-        const drawingMeters = drawing * unitFactors[drawingUnit];
-        const realMeters = real * unitFactors[realUnit];
+        // Event wiring
+        scaleInput.addEventListener("input", function () {
+          recalculate();
+        });
 
-        if (!(drawingMeters > 0)) {
-          setStatus("Drawing length must be greater than 0.", "error");
-          return;
-        }
+        drawingInput.addEventListener("input", function () {
+          lastInput = "drawing";
+          recalculate();
+        });
 
-        const exactScale = realMeters / drawingMeters; // N in 1:N
-        const roundedScale = Math.round(exactScale);
+        realInput.addEventListener("input", function () {
+          lastInput = "real";
+          recalculate();
+        });
 
-        scaleInput.value = roundedScale.toString();
+        drawingUnitSelect.addEventListener("change", function () {
+          handleUnitChange("drawing");
+        });
 
-        const diffRatio =
-          Math.abs(exactScale - roundedScale) / Math.max(roundedScale, 1);
+        realUnitSelect.addEventListener("change", function () {
+          handleUnitChange("real");
+        });
 
-        if (diffRatio > 0.005) {
-          // More than ~0.5% off: warn and show exact
-          setStatus(
-            `Closest scale is 1:${roundedScale}\n(exact ≈ 1:${formatNumber(exactScale)}).`,
-            "ok"
-          );
-        } else {
-          setStatus(`Inferred scale: 1:${roundedScale}.`, "ok");
-        }
+        inferScaleBtn.addEventListener("click", inferScaleFromValues);
 
-        // Clear lastInput so the next edit clearly establishes direction
-        lastInput = null;
-      }
+        clearBtn.addEventListener("click", clearAll);
+        swapBtn.addEventListener("click", swapSides);
 
-      function handleUnitChange(which) {
-        const isDrawing = which === "drawing";
-        const select = isDrawing ? drawingUnitSelect : realUnitSelect;
-        const input = isDrawing ? drawingInput : realInput;
-
-        const prevUnit = select.dataset.prevUnit || select.value;
-        const newUnit = select.value;
-        if (prevUnit === newUnit) return;
-
-        const val = parseNumber(input.value);
-        if (!isNaN(val)) {
-          // Keep the actual length the same; just change units.
-          const meters = val * unitFactors[prevUnit];
-          const newVal = meters / unitFactors[newUnit];
-          input.value = formatNumber(newVal);
-        }
-
-        select.dataset.prevUnit = newUnit;
-        lastInput = which;
-        recalculate();
-      }
-
-      function clearAll() {
-        scaleInput.value = "";
-        drawingInput.value = "";
-        realInput.value = "";
-        lastInput = null;
-        setStatus("");
-      }
-
-      function swapSides() {
-        // Swap values + units between drawing and real.
-        const drawingVal = drawingInput.value;
-        const realVal = realInput.value;
-        const drawingUnit = drawingUnitSelect.value;
-        const realUnit = realUnitSelect.value;
-
-        drawingInput.value = realVal;
-        realInput.value = drawingVal;
-
-        drawingUnitSelect.value = realUnit;
-        realUnitSelect.value = drawingUnit;
-
+        // Initialize previous-unit tracking
         drawingUnitSelect.dataset.prevUnit = drawingUnitSelect.value;
         realUnitSelect.dataset.prevUnit = realUnitSelect.value;
-
-        lastInput = "drawing";
-        recalculate();
-      }
-
-      // Event wiring
-      scaleInput.addEventListener("input", function () {
-        recalculate();
-      });
-
-      drawingInput.addEventListener("input", function () {
-        lastInput = "drawing";
-        recalculate();
-      });
-
-      realInput.addEventListener("input", function () {
-        lastInput = "real";
-        recalculate();
-      });
-
-      drawingUnitSelect.addEventListener("change", function () {
-        handleUnitChange("drawing");
-      });
-
-      realUnitSelect.addEventListener("change", function () {
-        handleUnitChange("real");
-      });
-
-      inferScaleBtn.addEventListener("click", inferScaleFromValues);
-
-      clearBtn.addEventListener("click", clearAll);
-      swapBtn.addEventListener("click", swapSides);
-
-      // Initialize previous-unit tracking
-      drawingUnitSelect.dataset.prevUnit = drawingUnitSelect.value;
-      realUnitSelect.dataset.prevUnit = realUnitSelect.value;
-    })();
-  </script>
-</body>
+      })();
+    </script>
+  </body>
 </html>
