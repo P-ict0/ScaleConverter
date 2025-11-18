@@ -28,6 +28,8 @@
       margin: 0;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
+      gap: 32px;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -258,19 +260,103 @@
     }
 
     @media (max-width: 480px) {
-      .app {
-        padding: 16px 12px 12px;
-        border-radius: 18px;
-      }
+        .app {
+            padding: 16px 12px 12px;
+            border-radius: 18px;
+        }
 
-      header h1 {
-        font-size: 1.1rem;
-      }
+        .credits {
+            border-radius: 18px;
+        }
 
-      .section {
-        padding: 12px 10px 10px;
-      }
+        header h1 {
+            font-size: 1.1rem;
+        }
+
+        .section {
+            padding: 12px 10px 10px;
+        }
     }
+
+    /* Credits */
+    .credits {
+        width: min(440px, 100%);
+        padding: 10px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .credits-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 999px;
+        object-fit: cover;
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9);
+    }
+
+    .credits-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .credits-byline {
+        font-size: 0.8rem;
+        color: var(--text-soft);
+        margin-bottom: 4px;
+    }
+
+    .credits-links {
+        display: flex;
+        gap: 6px;
+    }
+
+    .social-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        border: 1px solid var(--border-subtle);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        text-decoration: none;
+        color: var(--text-soft);
+        background: rgba(15, 23, 42, 0.9);
+        transition: background 0.12s ease, border-color 0.12s ease,
+            transform 0.05s ease, box-shadow 0.12s ease;
+    }
+
+    .social-btn.github {
+        background: #020617;
+    }
+
+    .social-btn.linkedin {
+        background: #0a66c2;
+        color: #e5f0ff;
+        border-color: transparent;
+    }
+
+    .social-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.45);
+        border-color: rgba(148, 163, 184, 0.8);
+    }
+
+    .social-icon {
+        width: 16px;
+        height: 16px;
+        display: block;
+        transition: filter 0.12s ease;
+    }
+    .social-btn:hover .social-icon {
+        filter: brightness(1.2);
+    }
+
   </style>
 </head>
 <body>
@@ -367,6 +453,38 @@
       <div id="status" class="status"></div>
     </div>
   </main>
+
+    <!-- Credits -->
+    <div class="credits">
+        <img
+        src="./icons/photo.jpg"
+        alt="Rodrigo Martín Núñez"
+        class="credits-avatar"
+        />
+        <div class="credits-text">
+        <span class="credits-byline">Made by Rodrigo</span>
+        <div class="credits-links">
+            <a
+            class="social-btn github"
+            href="https://github.com/P-ict0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            >
+                <img src="./icons/github.svg" alt="GitHub" class="social-icon" />
+            </a>
+            <a
+            class="social-btn linkedin"
+            href="https://www.linkedin.com/in/rodrigomartinnunez/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            >
+                <img src="./icons/linkedin.svg" alt="LinkedIn" class="social-icon" />
+            </a>
+        </div>
+        </div>
+    </div>
 
   <script>
     (function () {
