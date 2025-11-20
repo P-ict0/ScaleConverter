@@ -20,6 +20,20 @@
         --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
       }
 
+      /* Light theme overrides */
+      body[data-theme="light"] {
+        --bg: #f3f4f6;
+        --bg-alt: #ffffff;
+        --card-bg: #ffffff;
+        --border-subtle: #e5e7eb;
+        --accent: #0ea5e9;
+        --accent-soft: rgba(14, 165, 233, 0.12);
+        --text: #111827;
+        --text-soft: #6b7280;
+        --danger: #dc2626;
+        --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+      }
+
       * {
         box-sizing: border-box;
       }
@@ -46,6 +60,13 @@
         color: var(--text);
       }
 
+      body[data-theme="light"] {
+        background:
+          radial-gradient(circle at top left, #e0f2fe 0, transparent 55%),
+          radial-gradient(circle at bottom right, #fee2e2 0, transparent 60%),
+          var(--bg);
+      }
+
       .app {
         width: min(440px, 100%);
         background: linear-gradient(
@@ -60,8 +81,20 @@
         backdrop-filter: blur(18px);
       }
 
+      body[data-theme="light"] .app {
+        background: linear-gradient(135deg, #ffffff, #f9fafb);
+        border-color: rgba(148, 163, 184, 0.45);
+      }
+
       header {
         margin-bottom: 18px;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
       }
 
       header h1 {
@@ -81,8 +114,43 @@
       }
 
       header p {
-        margin: 0;
+        margin: 6px 0 0;
         font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+
+      /* Theme toggle */
+      .theme-toggle {
+        border: 1px solid var(--border-subtle);
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 0.75rem;
+        font-family: inherit;
+        cursor: pointer;
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--text-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          background 0.12s ease,
+          border-color 0.12s ease,
+          transform 0.05s ease,
+          box-shadow 0.12s ease;
+      }
+
+      .theme-toggle-icon {
+        font-size: 0.9rem;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.45);
+        border-color: rgba(148, 163, 184, 0.8);
+      }
+
+      body[data-theme="light"] .theme-toggle {
+        background: #f3f4f6;
         color: var(--text-soft);
       }
 
@@ -96,6 +164,11 @@
         );
         padding: 14px 12px 12px;
         margin-bottom: 10px;
+      }
+
+      body[data-theme="light"] .section {
+        background: radial-gradient(circle at top left, #ffffff, #f9fafb);
+        border-color: var(--border-subtle);
       }
 
       .section-title {
@@ -115,6 +188,10 @@
         color: #9ca3af;
       }
 
+      body[data-theme="light"] .section-title h2 {
+        color: #6b7280;
+      }
+
       .pill {
         font-size: 0.7rem;
         padding: 2px 8px;
@@ -122,6 +199,13 @@
         background: var(--accent-soft);
         color: #bae6fd;
         border: 1px solid rgba(56, 189, 248, 0.4);
+      }
+
+      body[data-theme="light"] .pill {
+        background: rgba(14, 165, 233, 0.18);
+        color: #0369a1;
+        border-color: rgba(14, 165, 233, 0.85);
+        font-weight: 600;
       }
 
       /* Scale row */
@@ -141,6 +225,7 @@
         font-size: 0.75rem;
         color: var(--text-soft);
       }
+
       .infer-btn {
         margin-top: 6px;
         padding: 4px 10px;
@@ -167,6 +252,10 @@
         box-shadow: 0 4px 10px rgba(15, 23, 42, 0.5);
       }
 
+      body[data-theme="light"] .infer-btn:hover {
+        background: #e5e7eb;
+      }
+
       /* Inputs & fields */
       .field-row {
         display: flex;
@@ -191,6 +280,11 @@
           transform 0.05s ease;
       }
 
+      body[data-theme="light"] input[type="number"],
+      body[data-theme="light"] select {
+        background: #f9fafb;
+      }
+
       input[type="number"] {
         flex: 1;
         appearance: textfield;
@@ -213,6 +307,12 @@
         box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
         background: radial-gradient(circle at top left, #020617, #020617);
         transform: translateY(-1px);
+      }
+
+      body[data-theme="light"] input[type="number"]:focus,
+      body[data-theme="light"] select:focus {
+        background: #ffffff;
+        box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.4);
       }
 
       input[type="number"]::placeholder {
@@ -262,6 +362,12 @@
           box-shadow 0.12s ease;
       }
 
+      body[data-theme="light"] button {
+        background: #f3f4f6;
+        color: var(--text-soft);
+        border-color: var(--border-subtle);
+      }
+
       button.primary {
         background: linear-gradient(135deg, #0ea5e9, #38bdf8);
         color: #f9fafb;
@@ -273,6 +379,10 @@
         transform: translateY(-1px);
         box-shadow: 0 6px 16px rgba(15, 23, 42, 0.45);
         border-color: rgba(148, 163, 184, 0.8);
+      }
+
+      body[data-theme="light"] button:hover {
+        box-shadow: 0 6px 16px rgba(148, 163, 184, 0.5);
       }
 
       button.primary:hover {
@@ -323,6 +433,15 @@
         .section {
           padding: 12px 10px 10px;
         }
+
+        .header-top {
+          align-items: flex-start;
+        }
+
+        .theme-toggle {
+          font-size: 0.7rem;
+          padding: 5px 8px;
+        }
       }
 
       /* Credits */
@@ -338,8 +457,13 @@
         );
         display: flex;
         align-items: center;
-        justify-content: space-between; /* key line */
+        justify-content: space-between;
         gap: 10px;
+      }
+
+      body[data-theme="light"] .credits {
+        background: radial-gradient(circle at top left, #ffffff, #f9fafb);
+        border-color: rgba(148, 163, 184, 0.6);
       }
 
       .credits-left {
@@ -406,8 +530,16 @@
           box-shadow 0.12s ease;
       }
 
+      body[data-theme="light"] .social-btn {
+        background: #f3f4f6;
+      }
+
       .social-btn.github {
         background: #020617;
+      }
+
+      body[data-theme="light"] .social-btn.github {
+        background: #111827;
       }
 
       .social-btn.linkedin {
@@ -428,6 +560,7 @@
         display: block;
         transition: filter 0.12s ease;
       }
+
       .social-btn:hover .social-icon {
         filter: brightness(1.2);
       }
@@ -436,10 +569,21 @@
   <body>
     <main class="app">
       <header>
-        <h1>
-          <span class="logo-dot"></span>
-          Scale Converter
-        </h1>
+        <div class="header-top">
+          <h1>
+            <span class="logo-dot"></span>
+            Scale Converter
+          </h1>
+          <button
+            id="theme-toggle"
+            type="button"
+            class="theme-toggle"
+            aria-label="Toggle light or dark mode"
+          >
+            <span class="theme-toggle-icon">🌙</span>
+            <span class="theme-toggle-text">Dark</span>
+          </button>
+        </div>
         <p>
           Works with drawing & real-world lengths across different scales and
           units.
@@ -586,6 +730,7 @@
         const clearBtn = document.getElementById("clear-btn");
         const swapBtn = document.getElementById("swap-btn");
         const inferScaleBtn = document.getElementById("infer-scale-btn");
+        const themeToggleBtn = document.getElementById("theme-toggle");
 
         // Conversion factors to meters
         const unitFactors = {
@@ -596,6 +741,46 @@
         };
 
         let lastInput = null; // "drawing" or "real"
+
+        // THEME HANDLING
+        function applyTheme(theme) {
+          const iconEl = themeToggleBtn.querySelector(".theme-toggle-icon");
+          const textEl = themeToggleBtn.querySelector(".theme-toggle-text");
+
+          document.body.setAttribute("data-theme", theme);
+
+          if (theme === "light") {
+            if (iconEl) iconEl.textContent = "☀️";
+            if (textEl) textEl.textContent = "Light";
+          } else {
+            if (iconEl) iconEl.textContent = "🌙";
+            if (textEl) textEl.textContent = "Dark";
+          }
+        }
+
+        (function initTheme() {
+          let stored = null;
+          try {
+            stored = localStorage.getItem("scale-converter-theme");
+          } catch (e) {}
+
+          const initialTheme =
+            stored === "light" || stored === "dark" ? stored : "dark";
+
+          applyTheme(initialTheme);
+
+          themeToggleBtn.addEventListener("click", function () {
+            const current =
+              document.body.getAttribute("data-theme") === "light"
+                ? "light"
+                : "dark";
+            const next = current === "light" ? "dark" : "light";
+            applyTheme(next);
+            try {
+              localStorage.setItem("scale-converter-theme", next);
+            } catch (e) {}
+          });
+        })();
 
         function parseNumber(value) {
           if (typeof value !== "string") return NaN;
