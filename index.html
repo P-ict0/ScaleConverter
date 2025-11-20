@@ -131,7 +131,11 @@
         color: var(--text-soft);
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        justify-content: center;
+        gap: 0;
+        min-width: 60px;          /* space for icon to slide */
+        position: relative;
+        overflow: hidden;
         transition:
           background 0.12s ease,
           border-color 0.12s ease,
@@ -139,8 +143,14 @@
           box-shadow 0.12s ease;
       }
 
+      .theme-toggle-icon,
+      .theme-toggle-text {
+        transition: transform 0.2s ease;
+      }
+
       .theme-toggle-icon {
         font-size: 0.9rem;
+        transform: translateX(-5px);  /* icon starts a bit left */
       }
 
       .theme-toggle:hover {
@@ -152,6 +162,14 @@
       body[data-theme="light"] .theme-toggle {
         background: #f3f4f6;
         color: var(--text-soft);
+      }
+
+      body[data-theme="light"] .theme-toggle-icon {
+        transform: translateX(32px);   /* slide icon to the other side */
+      }
+
+      body[data-theme="light"] .theme-toggle-text {
+        transform: translateX(-18px);   /* text slides opposite direction */
       }
 
       .section {
